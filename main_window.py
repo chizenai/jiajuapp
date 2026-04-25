@@ -105,8 +105,8 @@ class MainWindow(QMainWindow):
         toolbar.setMinimumHeight(55)
         
         layout = QHBoxLayout(toolbar)
-        layout.setContentsMargins(15, 10, 15, 10)
-        layout.setSpacing(10)
+        layout.setContentsMargins(15, 8, 15, 8)
+        layout.setSpacing(8)
         
         search_label = QLabel("🔍")
         search_label.setFont(QFont("Microsoft YaHei", 14))
@@ -115,17 +115,20 @@ class MainWindow(QMainWindow):
         self.search_edit = QLineEdit()
         self.search_edit.setPlaceholderText("搜索物品名称、位置或描述...")
         self.search_edit.setMinimumWidth(300)
+        self.search_edit.setMinimumHeight(32)
         self.search_edit.textChanged.connect(self.on_search_text_changed)
         self.search_edit.returnPressed.connect(self.perform_search)
         layout.addWidget(self.search_edit, 1)
         
         self.search_btn = QPushButton("搜索")
         self.search_btn.setMinimumWidth(75)
+        self.search_btn.setMinimumHeight(32)
         self.search_btn.clicked.connect(self.perform_search)
         layout.addWidget(self.search_btn)
         
         self.clear_search_btn = QPushButton("清除")
         self.clear_search_btn.setMinimumWidth(75)
+        self.clear_search_btn.setMinimumHeight(32)
         self.clear_search_btn.setStyleSheet("""
             QPushButton {
                 background-color: #95a5a6;
@@ -141,6 +144,7 @@ class MainWindow(QMainWindow):
         
         self.manage_category_btn = QPushButton("🏷️ 管理分类")
         self.manage_category_btn.setMinimumWidth(100)
+        self.manage_category_btn.setMinimumHeight(32)
         self.manage_category_btn.setStyleSheet("""
             QPushButton {
                 background-color: #f39c12;
@@ -154,6 +158,7 @@ class MainWindow(QMainWindow):
         
         self.add_btn = QPushButton("➕ 添加物品")
         self.add_btn.setMinimumWidth(100)
+        self.add_btn.setMinimumHeight(32)
         self.add_btn.setStyleSheet("""
             QPushButton {
                 background-color: #27ae60;
@@ -168,6 +173,7 @@ class MainWindow(QMainWindow):
         
         self.refresh_btn = QPushButton("🔄 刷新")
         self.refresh_btn.setMinimumWidth(75)
+        self.refresh_btn.setMinimumHeight(32)
         self.refresh_btn.setStyleSheet("""
             QPushButton {
                 background-color: #3498db;
@@ -333,7 +339,23 @@ class MainWindow(QMainWindow):
         widget = QWidget()
         layout = QVBoxLayout(widget)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(10)
+        layout.setSpacing(0)
+        
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        scroll.setStyleSheet("""
+            QScrollArea {
+                border: none;
+                background-color: transparent;
+            }
+        """)
+        
+        scroll_content = QWidget()
+        scroll_layout = QVBoxLayout(scroll_content)
+        scroll_layout.setContentsMargins(15, 15, 15, 15)
+        scroll_layout.setSpacing(12)
         
         detail_frame = QFrame()
         detail_frame.setStyleSheet("""
@@ -346,7 +368,7 @@ class MainWindow(QMainWindow):
         
         detail_layout = QVBoxLayout(detail_frame)
         detail_layout.setContentsMargins(20, 20, 20, 20)
-        detail_layout.setSpacing(15)
+        detail_layout.setSpacing(12)
         
         header_label = QLabel("📦 物品详情")
         header_label.setFont(QFont("Microsoft YaHei", 13, QFont.Weight.Bold))
@@ -457,7 +479,11 @@ class MainWindow(QMainWindow):
         
         detail_layout.addStretch()
         
-        layout.addWidget(detail_frame, 1)
+        scroll_layout.addWidget(detail_frame)
+        scroll_layout.addStretch()
+        
+        scroll.setWidget(scroll_content)
+        layout.addWidget(scroll)
         
         return widget
 
