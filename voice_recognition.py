@@ -271,10 +271,12 @@ class VoiceInputButton(QPushButton):
         
         self.setText("🎤 语音输入")
         self.setMinimumHeight(35)
+        self.setMinimumWidth(100)
         self.setStyleSheet("""
             QPushButton {
                 background-color: #9b59b6;
                 font-size: 12px;
+                padding: 8px 12px;
             }
             QPushButton:hover {
                 background-color: #8e44ad;

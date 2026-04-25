@@ -30,8 +30,8 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(central_widget)
         
         main_layout = QVBoxLayout(central_widget)
-        main_layout.setContentsMargins(20, 20, 20, 20)
-        main_layout.setSpacing(20)
+        main_layout.setContentsMargins(15, 15, 15, 15)
+        main_layout.setSpacing(15)
         
         header_frame = self.create_header()
         main_layout.addWidget(header_frame)
@@ -53,7 +53,7 @@ class MainWindow(QMainWindow):
         right_widget = self.create_detail_widget()
         splitter.addWidget(right_widget)
         
-        splitter.setSizes([650, 450])
+        splitter.setSizes([600, 500])
         main_layout.addWidget(splitter, 1)
         
         self.status_bar = QStatusBar()
@@ -70,20 +70,21 @@ class MainWindow(QMainWindow):
                 border: none;
             }
         """)
-        frame.setMinimumHeight(80)
+        frame.setMinimumHeight(70)
         
         layout = QHBoxLayout(frame)
-        layout.setContentsMargins(30, 15, 30, 15)
+        layout.setContentsMargins(25, 10, 25, 10)
         
         left_layout = QVBoxLayout()
+        left_layout.setSpacing(5)
         
         title_label = QLabel("🏠 家居物品管理系统")
-        title_label.setFont(QFont("Microsoft YaHei", 20, QFont.Weight.Bold))
+        title_label.setFont(QFont("Microsoft YaHei", 18, QFont.Weight.Bold))
         title_label.setStyleSheet("color: white;")
         left_layout.addWidget(title_label)
         
         subtitle_label = QLabel("轻松管理您家中的每一件物品")
-        subtitle_label.setFont(QFont("Microsoft YaHei", 12))
+        subtitle_label.setFont(QFont("Microsoft YaHei", 11))
         subtitle_label.setStyleSheet("color: rgba(255, 255, 255, 0.85);")
         left_layout.addWidget(subtitle_label)
         
@@ -101,11 +102,11 @@ class MainWindow(QMainWindow):
                 border: 1px solid #e1e4e8;
             }
         """)
-        toolbar.setMinimumHeight(60)
+        toolbar.setMinimumHeight(55)
         
         layout = QHBoxLayout(toolbar)
-        layout.setContentsMargins(20, 15, 20, 15)
-        layout.setSpacing(15)
+        layout.setContentsMargins(15, 10, 15, 10)
+        layout.setSpacing(10)
         
         search_label = QLabel("🔍")
         search_label.setFont(QFont("Microsoft YaHei", 14))
@@ -113,33 +114,18 @@ class MainWindow(QMainWindow):
         
         self.search_edit = QLineEdit()
         self.search_edit.setPlaceholderText("搜索物品名称、位置或描述...")
-        self.search_edit.setMinimumWidth(350)
-        self.search_edit.setMinimumHeight(38)
-        self.search_edit.setStyleSheet("""
-            QLineEdit {
-                background-color: #f5f7fa;
-                border: 2px solid transparent;
-                border-radius: 8px;
-                padding: 8px 15px;
-                font-size: 13px;
-            }
-            QLineEdit:focus {
-                border-color: #667eea;
-                background-color: #ffffff;
-            }
-        """)
+        self.search_edit.setMinimumWidth(300)
         self.search_edit.textChanged.connect(self.on_search_text_changed)
         self.search_edit.returnPressed.connect(self.perform_search)
-        layout.addWidget(self.search_edit)
+        layout.addWidget(self.search_edit, 1)
         
         self.search_btn = QPushButton("搜索")
-        self.search_btn.setMinimumHeight(38)
-        self.search_btn.setMinimumWidth(80)
+        self.search_btn.setMinimumWidth(75)
         self.search_btn.clicked.connect(self.perform_search)
         layout.addWidget(self.search_btn)
         
         self.clear_search_btn = QPushButton("清除")
-        self.clear_search_btn.setMinimumHeight(38)
+        self.clear_search_btn.setMinimumWidth(75)
         self.clear_search_btn.setStyleSheet("""
             QPushButton {
                 background-color: #95a5a6;
@@ -154,7 +140,7 @@ class MainWindow(QMainWindow):
         layout.addStretch()
         
         self.manage_category_btn = QPushButton("🏷️ 管理分类")
-        self.manage_category_btn.setMinimumHeight(38)
+        self.manage_category_btn.setMinimumWidth(100)
         self.manage_category_btn.setStyleSheet("""
             QPushButton {
                 background-color: #f39c12;
@@ -167,7 +153,6 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.manage_category_btn)
         
         self.add_btn = QPushButton("➕ 添加物品")
-        self.add_btn.setMinimumHeight(38)
         self.add_btn.setMinimumWidth(100)
         self.add_btn.setStyleSheet("""
             QPushButton {
@@ -182,7 +167,7 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.add_btn)
         
         self.refresh_btn = QPushButton("🔄 刷新")
-        self.refresh_btn.setMinimumHeight(38)
+        self.refresh_btn.setMinimumWidth(75)
         self.refresh_btn.setStyleSheet("""
             QPushButton {
                 background-color: #3498db;
@@ -200,7 +185,7 @@ class MainWindow(QMainWindow):
         widget = QWidget()
         layout = QVBoxLayout(widget)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(15)
+        layout.setSpacing(10)
         
         filter_frame = QFrame()
         filter_frame.setStyleSheet("""
@@ -211,8 +196,8 @@ class MainWindow(QMainWindow):
             }
         """)
         filter_layout = QHBoxLayout(filter_frame)
-        filter_layout.setContentsMargins(20, 15, 20, 15)
-        filter_layout.setSpacing(15)
+        filter_layout.setContentsMargins(15, 10, 15, 10)
+        filter_layout.setSpacing(10)
         
         filter_label = QLabel("📊 筛选:")
         filter_label.setFont(QFont("Microsoft YaHei", 11, QFont.Weight.Bold))
@@ -221,15 +206,13 @@ class MainWindow(QMainWindow):
         
         filter_layout.addWidget(QLabel("分类:"))
         self.category_filter = QComboBox()
-        self.category_filter.setMinimumWidth(120)
-        self.category_filter.setMinimumHeight(35)
+        self.category_filter.setMinimumWidth(100)
         self.category_filter.currentTextChanged.connect(self.on_filter_changed)
         filter_layout.addWidget(self.category_filter)
         
         filter_layout.addWidget(QLabel("位置:"))
         self.location_filter = QComboBox()
-        self.location_filter.setMinimumWidth(120)
-        self.location_filter.setMinimumHeight(35)
+        self.location_filter.setMinimumWidth(100)
         self.location_filter.currentTextChanged.connect(self.on_filter_changed)
         filter_layout.addWidget(self.location_filter)
         
@@ -247,14 +230,12 @@ class MainWindow(QMainWindow):
         """)
         table_layout = QVBoxLayout(table_frame)
         table_layout.setContentsMargins(10, 10, 10, 10)
+        table_layout.setSpacing(10)
         
-        table_header = QHBoxLayout()
         table_title = QLabel("📋 物品列表")
-        table_title.setFont(QFont("Microsoft YaHei", 13, QFont.Weight.Bold))
+        table_title.setFont(QFont("Microsoft YaHei", 12, QFont.Weight.Bold))
         table_title.setStyleSheet("color: #2c3e50;")
-        table_header.addWidget(table_title)
-        table_header.addStretch()
-        table_layout.addLayout(table_header)
+        table_layout.addWidget(table_title)
         
         self.items_table = QTableWidget()
         self.items_table.setColumnCount(5)
@@ -271,7 +252,7 @@ class MainWindow(QMainWindow):
                 outline: none;
             }
             QTableWidget::item {
-                padding: 12px 8px;
+                padding: 10px 5px;
                 border-bottom: 1px solid #f0f2f5;
             }
             QTableWidget::item:selected {
@@ -291,7 +272,7 @@ class MainWindow(QMainWindow):
                 font-size: 12px;
                 border: none;
                 border-bottom: 2px solid #e1e4e8;
-                padding: 10px 8px;
+                padding: 10px 5px;
             }
         """)
         header.setSectionResizeMode(0, QHeaderView.ResizeMode.Fixed)
@@ -301,8 +282,8 @@ class MainWindow(QMainWindow):
         header.setSectionResizeMode(4, QHeaderView.ResizeMode.Fixed)
         
         self.items_table.setColumnWidth(0, 50)
-        self.items_table.setColumnWidth(3, 100)
-        self.items_table.setColumnWidth(4, 160)
+        self.items_table.setColumnWidth(3, 80)
+        self.items_table.setColumnWidth(4, 150)
         
         self.items_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         self.items_table.setSelectionMode(QTableWidget.SelectionMode.SingleSelection)
@@ -314,19 +295,17 @@ class MainWindow(QMainWindow):
         self.items_table.itemSelectionChanged.connect(self.on_item_selected)
         self.items_table.doubleClicked.connect(self.on_item_double_clicked)
         
-        table_layout.addWidget(self.items_table)
+        table_layout.addWidget(self.items_table, 1)
         
         btn_layout = QHBoxLayout()
         self.edit_btn = QPushButton("✏️ 编辑")
         self.edit_btn.setEnabled(False)
-        self.edit_btn.setMinimumHeight(35)
-        self.edit_btn.setMinimumWidth(80)
+        self.edit_btn.setMinimumWidth(75)
         self.edit_btn.clicked.connect(self.edit_item)
         
         self.delete_btn = QPushButton("🗑️ 删除")
         self.delete_btn.setEnabled(False)
-        self.delete_btn.setMinimumHeight(35)
-        self.delete_btn.setMinimumWidth(80)
+        self.delete_btn.setMinimumWidth(75)
         self.delete_btn.setStyleSheet("""
             QPushButton {
                 background-color: #e74c3c;
@@ -354,7 +333,7 @@ class MainWindow(QMainWindow):
         widget = QWidget()
         layout = QVBoxLayout(widget)
         layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(15)
+        layout.setSpacing(10)
         
         detail_frame = QFrame()
         detail_frame.setStyleSheet("""
@@ -366,33 +345,34 @@ class MainWindow(QMainWindow):
         """)
         
         detail_layout = QVBoxLayout(detail_frame)
-        detail_layout.setContentsMargins(25, 25, 25, 25)
-        detail_layout.setSpacing(20)
+        detail_layout.setContentsMargins(20, 20, 20, 20)
+        detail_layout.setSpacing(15)
         
         header_label = QLabel("📦 物品详情")
-        header_label.setFont(QFont("Microsoft YaHei", 14, QFont.Weight.Bold))
+        header_label.setFont(QFont("Microsoft YaHei", 13, QFont.Weight.Bold))
         header_label.setStyleSheet("color: #2c3e50;")
         detail_layout.addWidget(header_label)
         
         self.detail_name_label = QLabel("请选择一个物品查看详情")
-        self.detail_name_label.setFont(QFont("Microsoft YaHei", 16, QFont.Weight.Bold))
+        self.detail_name_label.setFont(QFont("Microsoft YaHei", 14, QFont.Weight.Bold))
         self.detail_name_label.setStyleSheet("color: #2c3e50;")
         self.detail_name_label.setWordWrap(True)
         detail_layout.addWidget(self.detail_name_label)
         
         info_container = QVBoxLayout()
-        info_container.setSpacing(10)
+        info_container.setSpacing(8)
         
         self.detail_location_label = QLabel("")
         self.detail_location_label.setStyleSheet("""
             QLabel {
                 background-color: #e8f4fc;
                 color: #2980b9;
-                padding: 10px 15px;
+                padding: 10px 12px;
                 border-radius: 8px;
                 font-size: 13px;
             }
         """)
+        self.detail_location_label.setWordWrap(True)
         info_container.addWidget(self.detail_location_label)
         
         self.detail_category_label = QLabel("")
@@ -400,17 +380,18 @@ class MainWindow(QMainWindow):
             QLabel {
                 background-color: #fef9e7;
                 color: #d35400;
-                padding: 10px 15px;
+                padding: 10px 12px;
                 border-radius: 8px;
                 font-size: 13px;
             }
         """)
+        self.detail_category_label.setWordWrap(True)
         info_container.addWidget(self.detail_category_label)
         
         detail_layout.addLayout(info_container)
         
         desc_label = QLabel("📝 描述")
-        desc_label.setFont(QFont("Microsoft YaHei", 12, QFont.Weight.Bold))
+        desc_label.setFont(QFont("Microsoft YaHei", 11, QFont.Weight.Bold))
         desc_label.setStyleSheet("color: #2c3e50;")
         detail_layout.addWidget(desc_label)
         
@@ -419,26 +400,26 @@ class MainWindow(QMainWindow):
         self.detail_desc_text.setStyleSheet("""
             QLabel {
                 background-color: #f8f9fa;
-                padding: 15px;
+                padding: 12px;
                 border-radius: 8px;
                 border: 1px solid #e1e4e8;
                 color: #555555;
-                line-height: 1.6;
             }
         """)
         self.detail_desc_text.setAlignment(Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignLeft)
+        self.detail_desc_text.setMinimumHeight(60)
         detail_layout.addWidget(self.detail_desc_text)
         
         image_container = QVBoxLayout()
-        image_container.setSpacing(10)
+        image_container.setSpacing(8)
         
         image_label_header = QLabel("🖼️ 图片")
-        image_label_header.setFont(QFont("Microsoft YaHei", 12, QFont.Weight.Bold))
+        image_label_header.setFont(QFont("Microsoft YaHei", 11, QFont.Weight.Bold))
         image_label_header.setStyleSheet("color: #2c3e50;")
         image_container.addWidget(image_label_header)
         
         self.detail_image_label = QLabel("暂无图片")
-        self.detail_image_label.setMinimumHeight(200)
+        self.detail_image_label.setMinimumHeight(180)
         self.detail_image_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.detail_image_label.setStyleSheet("""
             QLabel {
@@ -454,10 +435,10 @@ class MainWindow(QMainWindow):
         detail_layout.addLayout(image_container)
         
         time_container = QVBoxLayout()
-        time_container.setSpacing(8)
+        time_container.setSpacing(5)
         
         time_label = QLabel("🕐 时间信息")
-        time_label.setFont(QFont("Microsoft YaHei", 12, QFont.Weight.Bold))
+        time_label.setFont(QFont("Microsoft YaHei", 11, QFont.Weight.Bold))
         time_label.setStyleSheet("color: #2c3e50;")
         time_container.addWidget(time_label)
         
@@ -469,6 +450,7 @@ class MainWindow(QMainWindow):
                 line-height: 1.8;
             }
         """)
+        self.detail_time_label.setWordWrap(True)
         time_container.addWidget(self.detail_time_label)
         
         detail_layout.addLayout(time_container)
