@@ -39,11 +39,11 @@ QPushButton {
     color: white;
     border: none;
     border-radius: 8px;
-    padding: 10px 20px;
+    padding: 8px 16px;
     font-size: 13px;
     font-weight: bold;
-    min-height: 20px;
-    min-width: 80px;
+    min-height: 25px;
+    min-width: 90px;
 }
 
 QPushButton:hover {
@@ -59,46 +59,15 @@ QPushButton:disabled {
     color: #7f8c8d;
 }
 
-QPushButton[class="danger"] {
-    background-color: #e74c3c;
-}
-
-QPushButton[class="danger"]:hover {
-    background-color: #c0392b;
-}
-
-QPushButton[class="success"] {
-    background-color: #27ae60;
-}
-
-QPushButton[class="success"]:hover {
-    background-color: #219a52;
-}
-
-QPushButton[class="warning"] {
-    background-color: #f39c12;
-}
-
-QPushButton[class="warning"]:hover {
-    background-color: #e67e22;
-}
-
-QPushButton[class="secondary"] {
-    background-color: #95a5a6;
-}
-
-QPushButton[class="secondary"]:hover {
-    background-color: #7f8c8d;
-}
-
 QLineEdit {
     background-color: #ffffff;
     border: 2px solid #e1e4e8;
     border-radius: 8px;
-    padding: 10px 12px;
+    padding: 8px 12px;
     color: #333333;
     selection-background-color: #4a90e2;
     selection-color: white;
+    min-height: 25px;
 }
 
 QLineEdit:focus {
@@ -114,7 +83,7 @@ QTextEdit {
     background-color: #ffffff;
     border: 2px solid #e1e4e8;
     border-radius: 8px;
-    padding: 10px 12px;
+    padding: 8px 12px;
     color: #333333;
     selection-background-color: #4a90e2;
     selection-color: white;
@@ -129,7 +98,7 @@ QComboBox {
     border: 2px solid #e1e4e8;
     border-radius: 8px;
     padding: 8px 12px;
-    min-height: 20px;
+    min-height: 25px;
     color: #333333;
 }
 
@@ -139,17 +108,9 @@ QComboBox:focus {
 
 QComboBox::drop-down {
     border: none;
-    width: 30px;
+    width: 25px;
     border-top-right-radius: 8px;
     border-bottom-right-radius: 8px;
-}
-
-QComboBox::down-arrow {
-    image: none;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 6px solid #666666;
-    margin-right: 10px;
 }
 
 QComboBox QAbstractItemView {
@@ -164,11 +125,7 @@ QComboBox QAbstractItemView {
 
 QComboBox QAbstractItemView::item {
     padding: 8px 12px;
-    border-radius: 4px;
-}
-
-QComboBox QAbstractItemView::item:hover {
-    background-color: #e8f4fc;
+    min-height: 20px;
 }
 
 QTableWidget {
@@ -274,11 +231,6 @@ QSplitter::handle:horizontal {
 
 QSplitter::handle:vertical {
     height: 2px;
-}
-
-QFrame {
-    border-radius: 12px;
-    background-color: #ffffff;
 }
 
 QStatusBar {

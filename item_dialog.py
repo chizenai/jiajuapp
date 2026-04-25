@@ -19,11 +19,12 @@ class ImageLabel(QLabel):
         self.init_ui()
     
     def init_ui(self):
-        self.setFixedSize(320, 240)
+        self.setMinimumSize(300, 200)
         self.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.setText("拖拽图片到这里\n或点击上传按钮")
         self.setStyleSheet(IMAGE_LABEL_STYLE)
         self.setFont(QFont("Microsoft YaHei", 12))
+        self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
     
     def set_image_data(self, image_data: bytes):
         self._original_image_data = image_data
@@ -103,7 +104,8 @@ class ItemDialog(QDialog):
         self.current_image_data: Optional[bytes] = None
         
         self.setWindowTitle("添加物品" if item_id is None else "编辑物品")
-        self.setMinimumSize(600, 750)
+        self.setMinimumSize(600, 700)
+        self.setSizeGripEnabled(True)
         self.init_ui()
         
         if item_id is not None:
@@ -117,11 +119,13 @@ class ItemDialog(QDialog):
         title_label = QLabel("📦 " + ("添加新物品" if self.item_id is None else "编辑物品"))
         title_label.setFont(QFont("Microsoft YaHei", 18, QFont.Weight.Bold))
         title_label.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        title_label.setWordWrap(True)
         main_layout.addWidget(title_label)
         
         scroll = QScrollArea()
         scroll.setWidgetResizable(True)
-        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
+        scroll.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAsNeeded)
         scroll.setStyleSheet("""
             QScrollArea {
                 border: none;
@@ -131,8 +135,8 @@ class ItemDialog(QDialog):
         
         scroll_content = QWidget()
         scroll_layout = QVBoxLayout(scroll_content)
-        scroll_layout.setSpacing(20)
-        scroll_layout.setContentsMargins(5, 5, 5, 5)
+        scroll_layout.setSpacing(15)
+        scroll_layout.setContentsMargins(10, 10, 10, 10)
         
         info_frame = self._create_info_section()
         scroll_layout.addWidget(info_frame)
@@ -145,7 +149,7 @@ class ItemDialog(QDialog):
         
         scroll_layout.addStretch()
         scroll.setWidget(scroll_content)
-        main_layout.addWidget(scroll)
+        main_layout.addWidget(scroll, 1)
         
         btn_frame = self._create_button_section()
         main_layout.addWidget(btn_frame)
@@ -155,13 +159,13 @@ class ItemDialog(QDialog):
         frame.setStyleSheet("""
             QFrame {
                 background-color: #ffffff;
-                border-radius: 16px;
+                border-radius: 12px;
                 border: 1px solid #e1e4e8;
             }
         """)
         
         layout = QVBoxLayout(frame)
-        layout.setSpacing(15)
+        layout.setSpacing(12)
         layout.setContentsMargins(20, 20, 20, 20)
         
         header_label = QLabel("📋 基本信息")
@@ -170,40 +174,40 @@ class ItemDialog(QDialog):
         layout.addWidget(header_label)
         
         name_layout = QHBoxLayout()
-        name_label = QLabel("物品名称")
+        name_label = QLabel("物品名称:")
         name_label.setFont(QFont("Microsoft YaHei", 11))
         name_label.setStyleSheet("color: #34495e; font-weight: bold;")
-        name_label.setFixedWidth(80)
+        name_label.setMinimumWidth(75)
+        name_label.setWordWrap(True)
         self.name_edit = QLineEdit()
         self.name_edit.setPlaceholderText("例如: 白色棉服外套")
-        self.name_edit.setMinimumHeight(40)
         name_layout.addWidget(name_label)
-        name_layout.addWidget(self.name_edit)
+        name_layout.addWidget(self.name_edit, 1)
         layout.addLayout(name_layout)
         
         loc_layout = QHBoxLayout()
-        loc_label = QLabel("存放位置")
+        loc_label = QLabel("存放位置:")
         loc_label.setFont(QFont("Microsoft YaHei", 11))
         loc_label.setStyleSheet("color: #34495e; font-weight: bold;")
-        loc_label.setFixedWidth(80)
+        loc_label.setMinimumWidth(75)
+        loc_label.setWordWrap(True)
         self.location_edit = QLineEdit()
         self.location_edit.setPlaceholderText("例如: 卧室衣柜第二层抽屉")
-        self.location_edit.setMinimumHeight(40)
         loc_layout.addWidget(loc_label)
-        loc_layout.addWidget(self.location_edit)
+        loc_layout.addWidget(self.location_edit, 1)
         layout.addLayout(loc_layout)
         
         cat_layout = QHBoxLayout()
-        cat_label = QLabel("分类")
+        cat_label = QLabel("分类:")
         cat_label.setFont(QFont("Microsoft YaHei", 11))
         cat_label.setStyleSheet("color: #34495e; font-weight: bold;")
-        cat_label.setFixedWidth(80)
+        cat_label.setMinimumWidth(75)
+        cat_label.setWordWrap(True)
         self.category_combo = QComboBox()
         self.category_combo.setPlaceholderText("选择分类")
-        self.category_combo.setMinimumHeight(40)
         self._load_categories()
         cat_layout.addWidget(cat_label)
-        cat_layout.addWidget(self.category_combo)
+        cat_layout.addWidget(self.category_combo, 1)
         layout.addLayout(cat_layout)
         
         return frame
@@ -213,13 +217,13 @@ class ItemDialog(QDialog):
         frame.setStyleSheet("""
             QFrame {
                 background-color: #ffffff;
-                border-radius: 16px;
+                border-radius: 12px;
                 border: 1px solid #e1e4e8;
             }
         """)
         
         layout = QVBoxLayout(frame)
-        layout.setSpacing(15)
+        layout.setSpacing(12)
         layout.setContentsMargins(20, 20, 20, 20)
         
         header_layout = QHBoxLayout()
@@ -240,6 +244,7 @@ class ItemDialog(QDialog):
             voice_label = QLabel("🎤 语音输入不可用")
             voice_label.setStyleSheet("color: #95a5a6; font-size: 11px;")
             voice_label.setToolTip(get_voice_status_message())
+            voice_label.setWordWrap(True)
             header_layout.addWidget(voice_label)
         
         header_layout.addStretch()
@@ -250,13 +255,13 @@ class ItemDialog(QDialog):
             "输入物品的详细描述，包括数量、购买信息、使用方法等...\n\n"
             "提示：可以使用语音输入功能，点击上方麦克风按钮开始录音。"
         )
-        self.description_edit.setMinimumHeight(120)
+        self.description_edit.setMinimumHeight(100)
         self.description_edit.setStyleSheet("""
             QTextEdit {
                 background-color: #fafafa;
                 border: 2px solid #e1e4e8;
-                border-radius: 10px;
-                padding: 12px;
+                border-radius: 8px;
+                padding: 10px;
                 font-size: 13px;
                 line-height: 1.6;
             }
@@ -274,13 +279,13 @@ class ItemDialog(QDialog):
         frame.setStyleSheet("""
             QFrame {
                 background-color: #ffffff;
-                border-radius: 16px;
+                border-radius: 12px;
                 border: 1px solid #e1e4e8;
             }
         """)
         
         layout = QVBoxLayout(frame)
-        layout.setSpacing(15)
+        layout.setSpacing(12)
         layout.setContentsMargins(20, 20, 20, 20)
         
         header_label = QLabel("🖼️ 物品图片")
@@ -288,7 +293,8 @@ class ItemDialog(QDialog):
         header_label.setStyleSheet("color: #2c3e50;")
         layout.addWidget(header_label)
         
-        image_container = QHBoxLayout()
+        image_container = QVBoxLayout()
+        image_container.setSpacing(10)
         image_container.setAlignment(Qt.AlignmentFlag.AlignCenter)
         
         self.image_label = ImageLabel()
@@ -301,11 +307,10 @@ class ItemDialog(QDialog):
         btn_layout.setSpacing(10)
         
         self.upload_btn = QPushButton("📂 选择图片")
-        self.upload_btn.setMinimumHeight(40)
+        self.upload_btn.setMinimumWidth(100)
         self.upload_btn.setStyleSheet("""
             QPushButton {
                 background-color: #3498db;
-                font-size: 13px;
             }
             QPushButton:hover {
                 background-color: #2980b9;
@@ -315,12 +320,11 @@ class ItemDialog(QDialog):
         btn_layout.addWidget(self.upload_btn)
         
         self.clear_btn = QPushButton("🗑️ 清除图片")
-        self.clear_btn.setMinimumHeight(40)
+        self.clear_btn.setMinimumWidth(100)
         self.clear_btn.setEnabled(False)
         self.clear_btn.setStyleSheet("""
             QPushButton {
                 background-color: #e74c3c;
-                font-size: 13px;
             }
             QPushButton:hover {
                 background-color: #c0392b;
@@ -337,6 +341,7 @@ class ItemDialog(QDialog):
         
         tip_label = QLabel("💡 提示：支持拖拽图片到上方区域，或点击选择图片按钮上传")
         tip_label.setStyleSheet("color: #95a5a6; font-size: 11px;")
+        tip_label.setWordWrap(True)
         layout.addWidget(tip_label)
         
         return frame
@@ -357,8 +362,7 @@ class ItemDialog(QDialog):
         layout.addStretch()
         
         self.save_btn = QPushButton("💾 保存")
-        self.save_btn.setMinimumHeight(45)
-        self.save_btn.setMinimumWidth(120)
+        self.save_btn.setMinimumWidth(100)
         self.save_btn.setStyleSheet("""
             QPushButton {
                 background-color: #27ae60;
@@ -373,8 +377,7 @@ class ItemDialog(QDialog):
         layout.addWidget(self.save_btn)
         
         self.cancel_btn = QPushButton("✕ 取消")
-        self.cancel_btn.setMinimumHeight(45)
-        self.cancel_btn.setMinimumWidth(120)
+        self.cancel_btn.setMinimumWidth(100)
         self.cancel_btn.setStyleSheet("""
             QPushButton {
                 background-color: #95a5a6;
