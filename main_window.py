@@ -2,15 +2,15 @@ from PyQt6.QtWidgets import (
     QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QLabel,
     QLineEdit, QPushButton, QTableWidget, QTableWidgetItem,
     QHeaderView, QMessageBox, QSplitter, QGroupBox, QFrame,
-    QComboBox, QTabWidget, QDialog, QStatusBar
+    QComboBox, QDialog, QStatusBar
 )
 from PyQt6.QtGui import QPixmap, QFont
-from PyQt6.QtCore import Qt, QSize
+from PyQt6.QtCore import Qt
 from typing import Optional, List, Dict
 from database import Database
 from item_dialog import ItemDialog
+from category_manager import CategoryManagerDialog
 from config import APP_NAME, DEFAULT_WINDOW_SIZE
-import io
 
 
 class MainWindow(QMainWindow):
@@ -79,6 +79,10 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.clear_search_btn)
         
         layout.addStretch()
+        
+        self.manage_category_btn = QPushButton("🏷️ 管理分类")
+        self.manage_category_btn.clicked.connect(self.manage_categories)
+        layout.addWidget(self.manage_category_btn)
         
         self.add_btn = QPushButton("➕ 添加物品")
         self.add_btn.setMinimumWidth(100)
@@ -215,6 +219,11 @@ class MainWindow(QMainWindow):
         
         return widget
 
+    def manage_categories(self):
+        dialog = CategoryManagerDialog(self.db, parent=self)
+        if dialog.exec() == QDialog.DialogCode.Accepted:
+            self.refresh_items()
+
     def refresh_items(self):
         self._load_filters()
         self._load_items()
@@ -226,7 +235,7 @@ class MainWindow(QMainWindow):
         
         self.category_filter.blockSignals(True)
         self.category_filter.clear()
-        categories = ["全部"] + self.db.get_categories()
+        categories = ["全部"] + self.db.get_category_names()
         self.category_filter.addItems(categories)
         if current_category in categories:
             self.category_filter.setCurrentText(current_category)

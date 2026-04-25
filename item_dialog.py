@@ -51,8 +51,7 @@ class ItemDialog(QDialog):
         cat_label = QLabel("分类:")
         cat_label.setFixedWidth(70)
         self.category_combo = QComboBox()
-        self.category_combo.setEditable(True)
-        self.category_combo.setPlaceholderText("选择或输入分类")
+        self.category_combo.setPlaceholderText("选择分类")
         self._load_categories()
         cat_layout.addWidget(cat_label)
         cat_layout.addWidget(self.category_combo)
@@ -108,7 +107,7 @@ class ItemDialog(QDialog):
         self.cancel_btn.clicked.connect(self.reject)
 
     def _load_categories(self):
-        categories = self.db.get_categories()
+        categories = self.db.get_category_names()
         self.category_combo.addItems([""] + categories)
 
     def load_item_data(self):
@@ -118,11 +117,10 @@ class ItemDialog(QDialog):
             self.location_edit.setText(item.get("location", ""))
             
             category = item.get("category", "")
-            index = self.category_combo.findText(category)
-            if index >= 0:
-                self.category_combo.setCurrentIndex(index)
-            else:
-                self.category_combo.setEditText(category)
+            if category:
+                index = self.category_combo.findText(category)
+                if index >= 0:
+                    self.category_combo.setCurrentIndex(index)
             
             self.description_edit.setPlainText(item.get("description", ""))
             
